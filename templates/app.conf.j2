@@ -1,0 +1,17 @@
+{% if ansible_facts['os_family'] == "Debian" %}
+# Debian-style configuration
+[service]
+name={{ app_name }}
+port={{ app_port }}
+log={{ log_level }}
+{% elif ansible_facts['os_family'] == "RedHat" %}
+# RHEL-style configuration
+service_name="{{ app_name }}"
+service_port="{{ app_port }}"
+log_level="{{ log_level }}"
+{% else %}
+# Default configuration for unknown OS families
+service={{ app_name }}
+port={{ app_port }}
+log={{ log_level }}
+{% endif %}
